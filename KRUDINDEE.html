@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผิวกรูดอินดี้ สปีชี่สบู่ | Multilingual Project</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Kanit Font for Thai -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&display=swap');
+        .app-font {
+            font-family: 'Kanit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        /* Custom styles for image placeholder (still kept for team section) */
+        .img-placeholder {
+            background-color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4b5563;
+            font-size: 0.875rem; /* text-sm */
+            border: 1px dashed #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 app-font min-h-screen">
+
+    <!-- Navigation Bar (แถบนำทาง) -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex justify-between items-center">
+            
+            <!-- Logo/Project Name -->
+            <div class="flex-shrink-0">
+                <a href="#" id="project-name" class="text-xl sm:text-2xl font-bold text-emerald-600 tracking-wide">
+                    ผิวกรูดอินดี้ สปีชี่สบู่
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <!-- Language Selector Dropdown -->
+                <div class="relative">
+                    <select id="language-selector" 
+                            class="appearance-none bg-emerald-500 text-white font-medium py-2 px-4 rounded-full shadow-md cursor-pointer hover:bg-emerald-600 transition duration-150 text-sm sm:text-base">
+                        <option value="th">ภาษาไทย (TH)</option>
+                        <option value="en">English (EN)</option>
+                        <option value="jp">日本語 (JP)</option>
+                        <option value="vn">Tiếng Việt (VN)</option>
+                        <option value="zh">中文 (ZH)</option>
+                        <option value="ko">한국어 (KO)</option>
+                    </select>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-4">
+                    <a href="#overview" id="nav-overview" class="text-lg font-medium text-gray-600 hover:text-emerald-500 transition duration-150 rounded-lg py-2 px-3">ภาพรวม</a>
+                    <a href="#methods" id="nav-methods" class="text-lg font-medium text-gray-600 hover:text-emerald-500 transition duration-150 rounded-lg py-2 px-3">วิธีดำเนินการ</a>
+                    <a href="#team" id="nav-team" class="text-white bg-emerald-500 hover:bg-emerald-600 px-4 py-2 font-medium transition duration-150 rounded-full shadow-md">คณะผู้จัดทำ</a>
+                </nav>
+            </div>
+            
+            <!-- Mobile Menu Toggle (Simplified for HTML/JS) -->
+            <div class="flex md:hidden">
+                <!-- In a full React app, this would toggle state. Here, we can hide/show the mobile menu -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content (เนื้อหาหลัก) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Hero Section / Overview (ภาพรวม) -->
+        <section id="overview" class="text-center py-12 bg-white rounded-xl shadow-2xl border-t-8 border-emerald-500 mb-12">
+            <h1 id="h1-main-title" class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">
+                โครงงานวิทยาศาสตร์
+            </h1>
+            <h2 id="h2-project-title" class="text-3xl sm:text-4xl font-bold text-emerald-600 mb-8">
+                "ผิวกรูดอินดี้ สปีชี่สบู่"
+            </h2>
+            
+            <div class="max-w-4xl mx-auto text-left space-y-4 p-8 bg-emerald-50 rounded-xl shadow-inner border border-emerald-200">
+                <h3 id="h3-origin" class="text-2xl font-bold text-gray-800 border-b pb-2 mb-4">ที่มาของโครงงาน</h3>
+                <p id="p-origin" class="text-lg text-gray-700">
+                    พวกเราเกิดแรงบันดาลใจ อยากนำผิวของมะกรูดมาทำสบู่ เพราะว่าจะช่วยขจัดคราบไขมันได้ดี และมีกลิ่นหอม และยังช่วยสนับสนุนชุมชนในการนำสมุนไพรในท้องถิ่น มาใช้ให้เกิดประโยชน์
+                </p>
+                
+                <h3 id="h3-purpose" class="text-2xl font-bold text-gray-800 border-b pb-2 mb-4 pt-6">จุดประสงค์ & สมมติฐาน</h3>
+                <ul id="ul-purpose" class="list-disc list-inside text-lg text-gray-700 space-y-2">
+                    <li>**จุดประสงค์:** เพื่อศึกษาผิวมะกรูดที่มีต่อสบู่</li>
+                    <li>**สมมติฐาน:** ผิวมะกรูดสามารถนำมาทำเป็นสบู่ได้ดี</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Methods Section (วิธีการดำเนินการ) -->
+        <section id="methods" class="bg-white p-8 rounded-xl shadow-lg mb-12">
+            <h2 id="h2-methods" class="text-3xl font-bold text-gray-800 border-b-4 border-emerald-500 pb-2 mb-8">2. วิธีการดำเนินการ</h2>
+            
+            <!-- Removed Experiment Photo Placeholder as requested -->
+
+            <!-- Variables (ตัวแปร) -->
+            <div class="mb-8 p-6 bg-emerald-50/50 rounded-xl border border-emerald-300">
+                <h3 id="h3-variables" class="text-2xl font-bold text-emerald-700 mb-3">2.1 ตัวแปรที่ใช้ในการทดลอง</h3>
+                <ul id="ul-variables" class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                    <li>**ตัวแปรต้น:** มะกรูด</li>
+                    <li>**ตัวแปรตาม:** สบู่</li>
+                    <li>**ตัวแปรที่ต้องควบคุมให้คงที่:** จำนวนเบสสบู่กลีเซอรีน, ปริมาณน้ำ, ระยะเวลาในการแข็งตัว</li>
+                </ul>
+            </div>
+            
+            <!-- Method 1 -->
+            <div class="mb-10 p-6 border-2 border-emerald-500 rounded-xl shadow-lg">
+                <h3 id="h3-method-1" class="text-2xl font-bold text-emerald-600 mb-4 flex items-center">
+                    <span class="bg-emerald-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3 text-lg font-extrabold">1</span> วิธีทำ | สูตร 1 (เน้นผิวมะกรูด)
+                </h3>
+                <ol id="ol-method-1" class="list-decimal list-inside text-lg text-gray-700 space-y-2 pl-4">
+                    <li>นำเบสสบู่กลีเซอรีนมาหั่นเป็นชิ้นเล็กๆ</li>
+                    <li>หั่นผิวมะกรูดและนำน้ำมะกรูดไปกรอง (ปริมาณน้อย)</li>
+                    <li>ตั้งหม้อใส่เบสสบู่กลีเซอรีนและน้ำ รอให้ละลาย</li>
+                    <li>ใส่ผิวมะกรูดและน้ำมะกรูดเล็กน้อย คนให้เข้ากัน</li>
+                    <li>นำสบู่เหลวที่ได้ไปกรองและใส่แม่พิมพ์</li>
+                    <li>รอให้สบู่เซ็ตตัว (ประมาณ 2-4 ชั่วโมง)</li>
+                    <li>แกะสบู่ออกจากแม่พิมพ์</li>
+                </ol>
+            </div>
+            
+            <!-- Method 2 -->
+            <div class="p-6 border-2 border-amber-500 rounded-xl shadow-lg">
+                <h3 id="h3-method-2" class="text-2xl font-bold text-amber-600 mb-4 flex items-center">
+                    <span class="bg-amber-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3 text-lg font-extrabold">2</span> วิธีทำ | สูตร 2 (เน้นน้ำมะกรูด)
+                </h3>
+                <ol id="ol-method-2" class="list-decimal list-inside text-lg text-gray-700 space-y-2 pl-4">
+                    <li>นำสบู่กลีเซอรีนมาหั่นเป็นชิ้นเล็กๆ</li>
+                    <li>ผ่าครึ่งมะกรูดและบีบน้ำมะกรูดในปริมาณมาก</li>
+                    <li>นำน้ำมะกรูดไปกรอง</li>
+                    <li>ตั้งหม้อ ใส่เบสสบู่กลีเซอรีนและน้ำมะกรูด รอให้ละลาย</li>
+                    <li>คนให้เข้ากัน</li>
+                    <li>นำสบู่เหลวที่ได้ไปกรองและใส่แม่พิมพ์</li>
+                    <li>รอสบู่เซ็ตตัว (อาจใช้เวลานานกว่าปกติ)</li>
+                    <li>แกะสบู่ออกจากแม่พิมพ์</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Results Section (ผลการทดลอง) -->
+        <section id="results" class="bg-white p-8 rounded-xl shadow-lg mb-12">
+            <h2 id="h2-results" class="text-3xl font-bold text-gray-800 border-b-4 border-emerald-500 pb-2 mb-8">3. ผลการทดลองและสรุปผล</h2>
+            
+            <p id="p-result-intro" class="text-lg text-gray-600 mb-6">ผลการเปรียบเทียบสบู่ที่ผลิตจากมะกรูดใน 2 สูตร:</p>
+
+            <div class="overflow-x-auto bg-white rounded-lg shadow-xl border border-gray-200">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-emerald-50">
+                        <tr>
+                            <th id="th-formula" scope="col" class="px-6 py-4 text-center text-lg font-bold text-emerald-700 uppercase tracking-wider rounded-tl-lg">สูตรที่</th>
+                            <th id="th-outcome" scope="col" class="px-6 py-4 text-left text-lg font-bold text-emerald-700 uppercase tracking-wider rounded-tr-lg">ผลการทดลอง</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Formula 1 -->
+                        <tr class="hover:bg-emerald-50/50 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-extrabold text-emerald-600 text-center">1</td>
+                            <td id="td-formula-1" class="px-6 py-4 whitespace-normal text-lg text-gray-700">สบู่แข็งเป็นก้อน มีกลิ่นหอมของมะกรูดมากกว่าสูตรที่ 2 เนื่องจากมีส่วนผสมของผิวมะกรูด</td>
+                        </tr>
+                        <!-- Formula 2 -->
+                        <tr class="hover:bg-amber-50/50 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-extrabold text-amber-600 text-center">2</td>
+                            <td id="td-formula-2" class="px-6 py-4 whitespace-normal text-lg text-gray-700">สบู่เหลว ไม่เป็นก้อน (เนื่องจากปริมาณน้ำมะกรูดสูง) มีกลิ่นของมะกรูด แต่น้อยกว่าสูตรที่ 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="mt-10 p-6 bg-emerald-100 rounded-xl shadow-md border-l-8 border-emerald-500">
+                <h3 id="h3-conclusion" class="text-2xl font-bold text-gray-800 mb-3">สรุปผลการทดลอง (Conclusion)</h3>
+                <p id="p-conclusion" class="text-xl text-gray-700 font-medium">
+                    ผิวมะกรูดมีผลต่อกลิ่นของสบู่ เเละปริมาณน้ำมะกรูดมีผลต่อความเเข็งของสบู่ ซึ่งถ้าใส่น้ำมะกรูดในปริมาณมาก จะทำให้สบู่เหลวเหมือนสบู่สูตรที่ 2 เเละสบู่สูตรที่ 1 มีฟองมากกว่าสูตรที่ 2 **ดังนั้น สูตรที่ 1 จึงให้ผลลัพธ์ที่ดีกว่าในการทำสบู่ก้อน**
+                </p>
+            </div>
+        </section>
+
+        <!-- Team Section (คณะผู้จัดทำ) -->
+        <section id="team" class="text-center py-10 bg-white rounded-xl shadow-2xl border-4 border-gray-400/20">
+            <h2 id="h2-team" class="text-3xl font-bold text-gray-800 mb-8 border-b pb-4">4. คณะผู้จัดทำ & ครูที่ปรึกษา</h2>
+            
+            <!-- Team Members Grid -->
+            <div id="team-members-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+                <!-- Team members will be injected by JavaScript -->
+            </div>
+
+            <!-- Advisor -->
+            <div class="mt-12 pt-6 border-t border-gray-300 max-w-md mx-auto">
+                <h3 id="h3-advisor-title" class="text-2xl font-bold text-gray-700 mb-3">ครูที่ปรึกษาโครงงาน</h3>
+                <p id="p-advisor-name" class="text-3xl font-extrabold text-emerald-600">คุณครูบุญตา โกสัม</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-300">
+            <p id="p-footer-text">&copy; 2025 โครงงานวิทยาศาสตร์: ผิวกรูดอินดี้ สปีชี่สบู่. ขอบคุณสำหรับการเยี่ยมชม</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Multilingual Content and Dynamic Team Cards -->
+    <script>
+        const teamData = [
+            { name_th: 'ด.ญ.ปณพร สมบัติไหมไทย', name_en: 'Panabhorn Sombatmaithai', name_other: 'Panabhorn Sombatmaithai', role_key: 'leader', img_text: 'หัวหน้า' },
+            { name_th: 'ด.ช.วิชญ์ธวินท์ เสาวมาลย์', name_en: 'Wicththawin Saowamal', name_other: 'Wicththawin Saowamal', role_key: 'member', img_text: 'สมาชิก' },
+            { name_th: 'ด.ช.โชติธนินท์ อัครฐานุพัฒน์', name_en: 'Chotthanin Akkarathanuphat', name_other: 'Chotthanin Akkarathanuphat', role_key: 'member', img_text: 'สมาชิก' },
+            { name_th: 'ด.ญ.กานต์ธิดา วิสิทธิ์', name_en: 'Karntida Visit', name_other: 'Karntida Visit', role_key: 'member', img_text: 'สมาชิก' },
+            { name_th: 'ด.ญ.จิรภิญญา เสลารัตน์', name_en: 'Chirapinya Serarat', name_other: 'Chirapinya Serarat', role_key: 'member', img_text: 'สมาชิก' },
+            { name_th: 'ด.ช.วชิรวิชญ์ เก่งธัญกรรม', name_en: 'Wachirawich Kengtanyakam', name_other: 'Wachirawich Kengtanyakam', role_key: 'secretary', img_text: 'เลขานุการ' },
+        ];
+
+        // Function to get the correct name based on language
+        const getMemberName = (member, lang) => {
+            if (lang === 'th') return member.name_th;
+            // Use the English name provided by the user for all other foreign languages
+            return member.name_en;
+        };
+
+        const translations = {
+            th: {
+                projectName: 'ผิวกรูดอินดี้ สปีชี่สบู่',
+                navOverview: 'ภาพรวม',
+                navMethods: 'วิธีดำเนินการ',
+                navTeam: 'คณะผู้จัดทำ',
+                h1MainTitle: 'โครงงานวิทยาศาสตร์',
+                h2ProjectTitle: '"ผิวกรูดอินดี้ สปีชี่สบู่"',
+                h3Origin: 'ที่มาของโครงงาน',
+                pOrigin: 'พวกเราเกิดแรงบันดาลใจ อยากนำผิวของมะกรูดมาทำสบู่ เพราะว่าจะช่วยขจัดคราบไขมันได้ดี และมีกลิ่นหอม และยังช่วยสนับสนุนชุมชนในการนำสมุนไพรในท้องถิ่น มาใช้ให้เกิดประโยชน์',
+                h3Purpose: 'จุดประสงค์ & สมมติฐาน',
+                liPurpose1: 'จุดประสงค์: เพื่อศึกษาผิวมะกรูดที่มีต่อสบู่',
+                liPurpose2: 'สมมติฐาน: ผิวมะกรูดสามารถนำมาทำเป็นสบู่ได้ดี',
+                h2Methods: '2. วิธีการดำเนินการ',
+                h3Variables: '2.1 ตัวแปรที่ใช้ในการทดลอง',
+                liVariable1: 'ตัวแปรต้น: มะกรูด',
+                liVariable2: 'ตัวแปรตาม: สบู่',
+                liVariable3: 'ตัวแปรที่ต้องควบคุมให้คงที่: จำนวนเบสสบู่กลีเซอรีน, ปริมาณน้ำ, ระยะเวลาในการแข็งตัว',
+                h3Method1: 'วิธีทำ | สูตร 1 (เน้นผิวมะกรูด)',
+                olMethod1: [
+                    'นำเบสสบู่กลีเซอรีนมาหั่นเป็นชิ้นเล็กๆ',
+                    'หั่นผิวมะกรูดและนำน้ำมะกรูดไปกรอง (ปริมาณน้อย)',
+                    'ตั้งหม้อใส่เบสสบู่กลีเซอรีนและน้ำ รอให้ละลาย',
+                    'ใส่ผิวมะกรูดและน้ำมะกรูดเล็กน้อย คนให้เข้ากัน',
+                    'นำสบู่เหลวที่ได้ไปกรองและใส่แม่พิมพ์',
+                    'รอให้สบู่เซ็ตตัว (ประมาณ 2-4 ชั่วโมง)',
+                    'แกะสบู่ออกจากแม่พิมพ์'
+                ],
+                h3Method2: 'วิธีทำ | สูตร 2 (เน้นน้ำมะกรูด)',
+                olMethod2: [
+                    'นำสบู่กลีเซอรีนมาหั่นเป็นชิ้นเล็กๆ',
+                    'ผ่าครึ่งมะกรูดและบีบน้ำมะกรูดในปริมาณมาก',
+                    'นำน้ำมะกรูดไปกรอง',
+                    'ตั้งหม้อ ใส่เบสสบู่กลีเซอรีนและน้ำมะกรูด รอให้ละลาย',
+                    'คนให้เข้ากัน',
+                    'นำสบู่เหลวที่ได้ไปกรองและใส่แม่พิมพ์',
+                    'รอสบู่เซ็ตตัว (อาจใช้เวลานานกว่าปกติ)',
+                    'แกะสบู่ออกจากแม่พิมพ์'
+                ],
+                h2Results: '3. ผลการทดลองและสรุปผล',
+                pResultIntro: 'ผลการเปรียบเทียบสบู่ที่ผลิตจากมะกรูดใน 2 สูตร:',
+                thFormula: 'สูตรที่',
+                thOutcome: 'ผลการทดลอง',
+                tdFormula1: 'สบู่แข็งเป็นก้อน มีกลิ่นหอมของมะกรูดมากกว่าสูตรที่ 2 เนื่องจากมีส่วนผสมของผิวมะกรูด',
+                tdFormula2: 'สบู่เหลว ไม่เป็นก้อน (เนื่องจากปริมาณน้ำมะกรูดสูง) มีกลิ่นของมะกรูด แต่น้อยกว่าสูตรที่ 1',
+                h3Conclusion: 'สรุปผลการทดลอง (Conclusion)',
+                pConclusion: 'ผิวมะกรูดมีผลต่อกลิ่นของสบู่ เเละปริมาณน้ำมะกรูดมีผลต่อความเเข็งของสบู่ ซึ่งถ้าใส่น้ำมะกรูดในปริมาณมาก จะทำให้สบู่เหลวเหมือนสบู่สูตรที่ 2 เเละสบู่สูตรที่ 1 มีฟองมากกว่าสูตรที่ 2 **ดังนั้น สูตรที่ 1 จึงให้ผลลัพธ์ที่ดีกว่าในการทำสบู่ก้อน**',
+                h2Team: '4. คณะผู้จัดทำ & ครูที่ปรึกษา',
+                h3AdvisorTitle: 'ครูที่ปรึกษาโครงงาน',
+                pAdvisorName: 'คุณครูบุญตา โกสัม',
+                pFooterText: '© 2025 โครงงานวิทยาศาสตร์: ผิวกรูดอินดี้ สปีชี่สบู่. ขอบคุณสำหรับการเยี่ยมชม',
+                roleLeader: '(หัวหน้าโครงงาน)',
+                roleSecretary: '(เลขานุการ)',
+                roleMember: ''
+            },
+            en: {
+                projectName: 'Kaffir Lime Soap Project',
+                navOverview: 'Overview',
+                navMethods: 'Methods',
+                navTeam: 'Team & Advisor',
+                h1MainTitle: 'Science Project',
+                h2ProjectTitle: '"Kaffir Lime Soap Species"',
+                h3Origin: 'Project Origin',
+                pOrigin: 'We were inspired to use kaffir lime peel to make soap because it helps remove grease effectively and has a pleasant aroma. It also supports the community by utilizing local herbs for beneficial purposes.',
+                h3Purpose: 'Objectives & Hypothesis',
+                liPurpose1: 'Objective: To study the effect of kaffir lime peel on soap.',
+                liPurpose2: 'Hypothesis: Kaffir lime peel can be successfully used to make high-quality soap.',
+                h2Methods: '2. Methodology',
+                h3Variables: '2.1 Variables in the Experiment',
+                liVariable1: 'Independent Variable: Kaffir Lime',
+                liVariable2: 'Dependent Variable: Soap',
+                liVariable3: 'Controlled Variables: Quantity of glycerin base, water volume, solidification time.',
+                h3Method1: 'Method | Formula 1 (Focus on Kaffir Lime Peel)',
+                olMethod1: [
+                    'Cut the glycerin soap base into small pieces.',
+                    'Chop the kaffir lime peel and strain a small amount of kaffir lime juice.',
+                    'Heat the pot, add the glycerin base and water, and wait for it to melt.',
+                    'Add kaffir lime peel and a small amount of juice, stir well.',
+                    'Strain the liquid soap and pour into molds.',
+                    'Wait for the soap to set (approx. 2-4 hours).',
+                    'Remove the soap from the molds.'
+                ],
+                h3Method2: 'Method | Formula 2 (Focus on Kaffir Lime Juice)',
+                olMethod2: [
+                    'Cut the glycerin soap base into small pieces.',
+                    'Slice the kaffir lime in half and squeeze a large amount of kaffir lime juice.',
+                    'Strain the kaffir lime juice.',
+                    'Heat the pot, add the glycerin base and kaffir lime juice, and wait for it to melt.',
+                    'Stir until well combined.',
+                    'Strain the liquid soap and pour into molds.',
+                    'Wait for the soap to set (may take longer than usual).',
+                    'Remove the soap from the molds.'
+                ],
+                h2Results: '3. Results and Conclusion',
+                pResultIntro: 'Comparison results of soap made from kaffir lime using 2 formulas:',
+                thFormula: 'Formula No.',
+                thOutcome: 'Experimental Outcome',
+                tdFormula1: 'Solid soap bar, with a stronger kaffir lime scent than Formula 2 due to the peel content.',
+                tdFormula2: 'Liquid soap, does not solidify (due to high volume of kaffir lime juice), has kaffir lime scent but less intense than Formula 1.',
+                h3Conclusion: 'Conclusion',
+                pConclusion: 'Kaffir lime peel affects the soap\'s scent, and the amount of kaffir lime juice affects the soap\'s hardness. Too much juice, as in Formula 2, results in liquid soap. Formula 1 produces more foam than Formula 2. **Therefore, Formula 1 yields better results for making a solid bar soap.**',
+                h2Team: '4. Team Members & Advisor',
+                h3AdvisorTitle: 'Project Advisor',
+                pAdvisorName: 'Ms. Boonta Kosum',
+                pFooterText: '© 2025 Science Project: Kaffir Lime Soap Species. Thank you for visiting.',
+                roleLeader: '(Project Leader)',
+                roleSecretary: '(Secretary)',
+                roleMember: ''
+            },
+            jp: {
+                projectName: 'コブミカン石鹸プロジェクト',
+                navOverview: '概要',
+                navMethods: '方法',
+                navTeam: 'チームと顧問',
+                h1MainTitle: '科学プロジェクト',
+                h2ProjectTitle: '"コブミカンの皮石鹸種"',
+                h3Origin: 'プロジェクトの起源',
+                pOrigin: '私たちは、コブミカンの皮が油汚れを効果的に除去し、心地よい香りを放つことから、それを使って石鹸を作ることにインスピレーションを受けました。また、地域社会での有用な利用を支援することにも繋がります。',
+                h3Purpose: '目的と仮説',
+                liPurpose1: '目的: コブミカン果皮が石鹸に与える影響を研究すること。',
+                liPurpose2: '仮説: コブミカン果皮は良質な石鹸作りに成功裏に使用できる。',
+                h2Methods: '2. 実施方法',
+                h3Variables: '2.1 実験で使用される変数',
+                liVariable1: '独立変数: コブミカン',
+                liVariable2: '従属変数: 石鹸',
+                liVariable3: '制御変数: グリセリンベースの量、水の量、凝固時間。',
+                h3Method1: '方法 | 配合 1 (コブミカンの皮に焦点を当てる)',
+                olMethod1: [
+                    'グリセリン石鹸ベースを細かく切る。',
+                    'コブミカンの皮を刻み、コブミカン果汁を少量ろ過する。',
+                    '鍋を熱し、グリセリンベースと水を加えて溶けるまで待つ。',
+                    'コブミカンの皮と少量の果汁を加え、よく混ぜる。',
+                    '液状石鹸をろ過し、型に流し込む。',
+                    '石鹸が固まるまで待つ（約2〜4時間）。',
+                    '型から石鹸を取り出す。'
+                ],
+                h3Method2: '方法 | 配合 2 (コブミカン果汁に焦点を当てる)',
+                olMethod2: [
+                    'グリセリン石鹸ベースを細かく切る。',
+                    'コブミカンを半分に切り、大量のコブミカン果汁を絞る。',
+                    'コブミカン果汁をろ過する。',
+                    '鍋を熱し、グリセリンベースとコブミカン果汁を加えて溶けるまで待つ。',
+                    'よく混ざるまでかき混ぜる。',
+                    '液状石鹸をろ過し、型に流し込む。',
+                    '石鹸が固まるまで待つ（通常より時間がかかる場合がある）。',
+                    '型から石鹸を取り出す。'
+                ],
+                h2Results: '3. 結果と結論',
+                pResultIntro: '2つの配合で作られたコブミカン石鹸の比較結果：',
+                thFormula: '配合番号',
+                thOutcome: '実験結果',
+                tdFormula1: '固形の石鹸となり、皮の含有量により配合2よりもコブミカンの香りが強い。',
+                tdFormula2: '液状の石鹸となり、凝固しない（大量のコブミカン果汁のため）、コブミカンの香りはするが配合1よりも弱い。',
+                h3Conclusion: '結論',
+                pConclusion: 'コブミカンの皮は石鹸の香りに影響を与え、コブミカン果汁の量は石鹸の硬さに影響を与えます。配合2のように果汁が多すぎると液状石鹸になります。配合1は配合2よりも泡立ちが多いです。**したがって、固形石鹸を作るには配合1の方が良い結果をもたらします。**',
+                h2Team: '4. チームメンバーと顧問',
+                h3AdvisorTitle: 'プロジェクト顧問',
+                pAdvisorName: 'ブーンター・コサム先生',
+                pFooterText: '© 2025 科学プロジェクト：コブミカンの皮石鹸種。ご訪問ありがとうございます。',
+                roleLeader: '(プロジェクトリーダー)',
+                roleSecretary: '(書記)',
+                roleMember: ''
+            },
+            vn: {
+                projectName: 'Dự án Xà phòng Chanh Thái',
+                navOverview: 'Tổng quan',
+                navMethods: 'Phương pháp',
+                navTeam: 'Nhóm & Cố vấn',
+                h1MainTitle: 'Dự án Khoa học',
+                h2ProjectTitle: 'Dự án Xà phòng Chanh Thái "Loại Xà phòng Vỏ Chanh Thái"', // Combined project name
+                h3Origin: 'Nguồn gốc dự án',
+                pOrigin: 'Chúng tôi được truyền cảm hứng để sử dụng vỏ chanh Thái để làm xà phòng vì nó giúp loại bỏ chất béo hiệu quả và có mùi thơm dễ chịu. Nó cũng hỗ trợ cộng đồng bằng cách tận dụng các loại thảo mộc địa phương cho các mục đích có lợi.',
+                h3Purpose: 'Mục tiêu & Giả thuyết',
+                liPurpose1: 'Mục tiêu: Nghiên cứu ảnh hưởng của vỏ chanh Thái đối với xà phòng.',
+                liPurpose2: 'Giả thuyết: Vỏ chanh Thái có thể được sử dụng thành công để làm xà phòng chất lượng cao.',
+                h2Methods: '2. Phương pháp thực hiện',
+                h3Variables: '2.1 Các biến số trong thí nghiệm',
+                liVariable1: 'Biến độc lập: Chanh Thái',
+                liVariable2: 'Biến phụ thuộc: Xà phòng',
+                liVariable3: 'Biến kiểm soát: Lượng base glycerin, lượng nước, thời gian đông đặc.',
+                h3Method1: 'Phương pháp | Công thức 1 (Tập trung vào Vỏ Chanh Thái)',
+                olMethod1: [
+                    'Cắt base xà phòng glycerin thành miếng nhỏ.',
+                    'Thái vỏ chanh Thái và lọc lấy một lượng nhỏ nước cốt chanh Thái.',
+                    'Đun nóng nồi, thêm base glycerin và nước, đợi cho tan chảy.',
+                    'Thêm vỏ chanh Thái và một lượng nhỏ nước cốt, khuấy đều.',
+                    'Lọc xà phòng lỏng và đổ vào khuôn.',
+                    'Đợi xà phòng đông đặc (khoảng 2-4 giờ).',
+                    'Lấy xà phòng ra khỏi khuôn.'
+                ],
+                h3Method2: 'Phương pháp | Công thức 2 (Tập trung vào Nước Cốt Chanh Thái)',
+                olMethod2: [
+                    'Cắt base xà phòng glycerin thành miếng nhỏ.',
+                    'Cắt đôi quả chanh Thái và vắt một lượng lớn nước cốt chanh Thái.',
+                    'Lọc nước cốt chanh Thái.',
+                    'Đun nóng nồi, thêm base glycerin và nước cốt chanh Thái, đợi cho tan chảy.',
+                    'Khuấy cho đến khi hỗn hợp đều.',
+                    'Lọc xà phòng lỏng và đổ vào khuôn.',
+                    'Đợi xà phòng đông đặc (có thể mất nhiều thời gian hơn bình thường).',
+                    'Lấy xà phòng ra khỏi khuôn.'
+                ],
+                h2Results: '3. Kết quả và Kết luận',
+                pResultIntro: 'Kết quả so sánh xà phòng làm từ chanh Thái theo 2 công thức:',
+                thFormula: 'Công thức số',
+                thOutcome: 'Kết quả thí nghiệm',
+                tdFormula1: 'Xà phòng bánh rắn, có mùi chanh Thái đậm hơn Công thức 2 do có chứa vỏ.',
+                tdFormula2: 'Xà phòng lỏng, không đông đặc (do lượng nước cốt chanh Thái cao), có mùi chanh Thái nhưng ít nồng hơn Công thức 1.',
+                h3Conclusion: 'Kết luận',
+                pConclusion: 'Vỏ chanh Thái ảnh hưởng đến mùi thơm của xà phòng, và lượng nước cốt chanh Thái ảnh hưởng đến độ cứng của xà phòng. Quá nhiều nước cốt, như trong Công thức 2, sẽ dẫn đến xà phòng lỏng. Công thức 1 tạo ra nhiều bọt hơn Công thức 2. **Do đó, Công thức 1 mang lại kết quả tốt hơn để làm xà phòng bánh rắn.**',
+                h2Team: '4. Thành viên nhóm & Cố vấn',
+                h3AdvisorTitle: 'Cố vấn dự án',
+                pAdvisorName: 'Cô Boonta Kosum',
+                pFooterText: '© 2025 Dự án Khoa học: Loại Xà phòng Vỏ Chanh Thái. Cảm ơn bạn đã ghé thăm.',
+                roleLeader: '(Trưởng dự án)',
+                roleSecretary: '(Thư ký)',
+                roleMember: ''
+            },
+            zh: {
+                projectName: '泰國青檸皂項目',
+                navOverview: '概述',
+                navMethods: '方法',
+                navTeam: '團隊與顧問',
+                h1MainTitle: '科學項目',
+                h2ProjectTitle: '"泰國青檸皂種類"',
+                h3Origin: '項目起源',
+                pOrigin: '我們的靈感來自於使用泰國青檸皮製作肥皂，因為它有助於有效去除油脂並帶有宜人的香氣。它還有助於社區利用當地草藥實現有益的目的。',
+                h3Purpose: '目標與假設',
+                liPurpose1: '目標: 研究泰國青檸皮對肥皂的影響。',
+                liPurpose2: '假設: 泰國青檸皮可以成功用於製作高品質肥皂。',
+                h2Methods: '2. 方法論',
+                h3Variables: '2.1 實驗中的變數',
+                liVariable1: '自變量: 泰國青檸',
+                liVariable2: '因變量: 肥皂',
+                liVariable3: '控制變量: 甘油基底的量、水量、凝固時間。',
+                h3Method1: '方法 | 配方 1 (著重於泰國青檸皮)',
+                olMethod1: [
+                    '將甘油皂基切成小塊。',
+                    '切碎泰國青檸皮並過濾少量泰國青檸汁。',
+                    '加熱鍋子，加入甘油基底和水，等待其融化。',
+                    '加入泰國青檸皮和少量果汁，攪拌均勻。',
+                    '過濾液體皂並倒入模具。',
+                    '等待肥皂凝固（約2-4小時）。',
+                    '將肥皂從模具中取出。'
+                ],
+                h3Method2: '方法 | 配方 2 (著重於泰國青檸汁)',
+                olMethod2: [
+                    '將甘油皂基切成小塊。',
+                    '將泰國青檸切半並榨取大量泰國青檸汁。',
+                    '過濾泰國青檸汁。',
+                    '加熱鍋子，加入甘油基底和泰國青檸汁，等待其融化。',
+                    '攪拌直至混合均勻。',
+                    '過濾液體皂並倒入模具。',
+                    '等待肥皂凝固（可能需要比平時更長的時間）。',
+                    '將肥皂從模具中取出。'
+                ],
+                h2Results: '3. 結果與結論',
+                pResultIntro: '使用 2 種配方製作的泰國青檸皂的比較結果：',
+                thFormula: '配方編號',
+                thOutcome: '實驗結果',
+                tdFormula1: '固體皂塊，由於果皮含量，其泰國青檸香味比配方 2 強烈。',
+                tdFormula2: '液體皂，無法凝固（由於泰國青檸汁含量高），有泰國青檸香味但比配方 1 弱。',
+                h3Conclusion: '結論',
+                pConclusion: '泰國青檸皮影響肥皂的香味，而泰國青檸汁的量影響肥皂的硬度。像配方 2 那樣果汁過多會導致液體皂。配方 1 比配方 2 產生更多泡沫。**因此，配方 1 在製作固體皂方面效果更好。**',
+                h2Team: '4. 團隊成員與顧問',
+                h3AdvisorTitle: '項目顧問',
+                pAdvisorName: 'Boonta Kosum 女士',
+                pFooterText: '© 2025 科學項目：泰國青檸皂種類。感謝您的訪問。',
+                roleLeader: '(項目組長)',
+                roleSecretary: '(秘書)',
+                roleMember: ''
+            },
+            ko: {
+                projectName: '카피르 라임 비누 프로젝트',
+                navOverview: '개요',
+                navMethods: '방법',
+                navTeam: '팀 및 고문',
+                h1MainTitle: '과학 프로젝트',
+                h2ProjectTitle: '"카피르 라임 비누 종"',
+                h3Origin: '프로젝트 배경',
+                pOrigin: '우리는 카피르 라임 껍질이 기름때를 효과적으로 제거하고 기분 좋은 향을 가지고 있다는 점에 영감을 받아 비누를 만들게 되었습니다. 이는 또한 지역 약초를 유익한 목적으로 활용함으로써 지역 사회를 지원하는 데 도움이 됩니다.',
+                h3Purpose: '목표 및 가설',
+                liPurpose1: '목표: 카피르 라임 껍질이 비누에 미치는 영향을 연구합니다.',
+                liPurpose2: '가설: 카피르 라임 껍질은 고품질 비누를 만드는 데 성공적으로 사용될 수 있습니다.',
+                h2Methods: '2. 방법론',
+                h3Variables: '2.1 실험 변수',
+                liVariable1: '독립 변수: 카피르 라임',
+                liVariable2: '종속 변수: 비누',
+                liVariable3: '통제 변수: 글리세린 베이스 양, 물의 양, 응고 시간.',
+                h3Method1: '방법 | 공식 1 (카피르 라임 껍질에 중점)',
+                olMethod1: [
+                    '글리세린 비누 베이스를 작은 조각으로 자릅니다.',
+                    '카피르 라임 껍질을 다지고 소량의 주스를 걸러냅니다.',
+                    '냄비를 가열하고 글리세린 베이스와 물을 넣고 녹을 때까지 기다립니다.',
+                    '카피르 라임 껍질과 소량의 주스를 넣고 잘 섞습니다.',
+                    '액체 비누를 걸러내고 틀에 붓습니다.',
+                    '비누가 굳을 때까지 기다립니다(약 2-4시간).',
+                    '틀에서 비누를 꺼냅니다.'
+                ],
+                h3Method2: '방법 | 공식 2 (카피르 라임 주스에 중점)',
+                olMethod2: [
+                    '글리세린 비누 베이스를 작은 조각으로 자릅니다.',
+                    '카피르 라임을 반으로 자르고 다량의 주스를 짜냅니다.',
+                    '주스를 걸러냅니다.',
+                    '냄비를 가열하고 글리เซ린 베이스와 카피르 라임 주스를 넣고 녹을 때까지 기다립니다.',
+                    '잘 섞일 때까지 저어줍니다.',
+                    '액체 비누를 걸러내고 틀에 붓습니다.',
+                    '비누가 굳을 때까지 기다립니다(평소보다 오래 걸릴 수 있음).',
+                    '틀에서 비누를 꺼냅s.'
+                ],
+                h2Results: '3. 결과 및 결론',
+                pResultIntro: '2가지 공식으로 만든 카피르 라임 비누 비교 결과:',
+                thFormula: '공식 번호',
+                thOutcome: '실험 결과',
+                tdFormula1: '고체 비누 조각, 껍질 함량으로 인해 공식 2보다 강한 카피르 라임 향이 납니다.',
+                tdFormula2: '액체 비누, 응고되지 않음(주스 양이 많기 때문), 카피르 라임 향이 나지만 공식 1보다 약합니다.',
+                h3Conclusion: '결론',
+                pConclusion: '카피르 라임 껍질은 비누의 향에 영향을 미치고, 카피르 라임 주스의 양은 비누의 경도에 영향을 미칩니다. 공식 2처럼 주스가 너무 많으면 액체 비누가 됩니다. 공식 1은 공식 2보다 거품이 더 많이 생성됩니다. **따라서, 공식 1이 고체 바 비누를 만드는 데 더 나은 결과를 제공합니다.**',
+                h2Team: '4. 팀원 및 고문',
+                h3AdvisorTitle: '프로젝트 고문',
+                pAdvisorName: 'Boonta Kosum 선생님',
+                pFooterText: '© 2025 과학 프로젝트: 카피르 라임 비누 종. 방문해 주셔서 감사합니다.',
+                roleLeader: '(프로젝트 리더)',
+                roleSecretary: '(총무)',
+                roleMember: ''
+            }
+        };
+
+        const loadContent = (lang) => {
+            const t = translations[lang] || translations['th'];
+
+            // 1. Navigation & Titles
+            document.getElementById('project-name').textContent = t.projectName;
+            document.getElementById('nav-overview').textContent = t.navOverview;
+            document.getElementById('nav-methods').textContent = t.navMethods;
+            document.getElementById('nav-team').textContent = t.navTeam;
+            document.getElementById('h1-main-title').textContent = t.h1MainTitle;
+            document.getElementById('h2-project-title').textContent = t.h2ProjectTitle;
+            
+            // 2. Overview
+            document.getElementById('h3-origin').textContent = t.h3Origin;
+            document.getElementById('p-origin').textContent = t.pOrigin;
+            document.getElementById('h3-purpose').textContent = t.h3Purpose;
+            
+            // Note: Inner HTML is used to retain bold markdown (**) formatting for lists
+            document.getElementById('ul-purpose').innerHTML = `
+                <li>${t.liPurpose1}</li>
+                <li>${t.liPurpose2}</li>
+            `;
+
+            // 3. Methods
+            document.getElementById('h2-methods').textContent = t.h2Methods;
+            // Removed image placeholder updates here
+            
+            document.getElementById('h3-variables').textContent = t.h3Variables;
+            document.getElementById('ul-variables').innerHTML = `
+                <li>${t.liVariable1}</li>
+                <li>${t.liVariable2}</li>
+                <li>${t.liVariable3}</li>
+            `;
+            
+            document.getElementById('h3-method-1').innerHTML = `<span class="bg-emerald-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3 text-lg font-extrabold">1</span> ${t.h3Method1}`;
+            document.getElementById('ol-method-1').innerHTML = t.olMethod1.map(item => `<li>${item}</li>`).join('');
+
+            document.getElementById('h3-method-2').innerHTML = `<span class="bg-amber-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3 text-lg font-extrabold">2</span> ${t.h3Method2}`;
+            document.getElementById('ol-method-2').innerHTML = t.olMethod2.map(item => `<li>${item}</li>`).join('');
+
+            // 4. Results
+            document.getElementById('h2-results').textContent = t.h2Results;
+            document.getElementById('p-result-intro').textContent = t.pResultIntro;
+            document.getElementById('th-formula').textContent = t.thFormula;
+            document.getElementById('th-outcome').textContent = t.thOutcome;
+            document.getElementById('td-formula-1').textContent = t.tdFormula1;
+            document.getElementById('td-formula-2').textContent = t.tdFormula2;
+            document.getElementById('h3-conclusion').textContent = t.h3Conclusion;
+            document.getElementById('p-conclusion').innerHTML = t.pConclusion.replace(/\*\*/g, '<b>'); // Use bold tag for **markdown**
+
+            // 5. Team
+            document.getElementById('h2-team').textContent = t.h2Team;
+            document.getElementById('h3-advisor-title').textContent = t.h3AdvisorTitle;
+            document.getElementById('p-advisor-name').textContent = t.pAdvisorName;
+            
+            // 6. Footer
+            document.getElementById('p-footer-text').innerHTML = t.pFooterText;
+
+            // 7. Render Team Members (Dynamic Injection)
+            renderTeamMembers(lang, t);
+        };
+
+        const renderTeamMembers = (lang, t) => {
+            const teamGrid = document.getElementById('team-members-grid');
+            teamGrid.innerHTML = teamData.map((member, index) => {
+                let baseClasses = "p-3 rounded-xl shadow-sm transition duration-200 hover:shadow-lg hover:scale-[1.03] bg-gray-100";
+                let textClasses = "text-gray-700";
+                let badgeClass = "bg-gray-300";
+                let roleText = t.roleMember;
+
+                if (member.role_key === 'leader') {
+                    baseClasses = "p-3 bg-emerald-100/70 rounded-xl border-2 border-emerald-500 shadow-xl";
+                    textClasses = "text-emerald-700 font-extrabold";
+                    badgeClass = "bg-emerald-400";
+                    roleText = t.roleLeader;
+                } else if (member.role_key === 'secretary') {
+                    baseClasses = "p-3 bg-emerald-50 rounded-xl border-2 border-emerald-500 shadow-lg ring-4 ring-emerald-200";
+                    textClasses = "text-emerald-800 font-semibold";
+                    badgeClass = "bg-emerald-300";
+                    roleText = t.roleSecretary;
+                }
+                
+                // Get the correct name based on the current language
+                const name = getMemberName(member, lang);
+
+                return `
+                    <div class="${baseClasses}">
+                        <!-- Image/Icon Placeholder (ใส่รูปได้ตรงนี้) -->
+                        <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full object-cover mb-4 border-4 ${member.role_key === 'leader' ? 'border-emerald-500' : 'border-gray-200'} shadow-inner flex items-center justify-center ${badgeClass} img-placeholder">
+                            <!-- ถ้ามีรูปจริง ให้ใช้ <img src="${member.imageUrl}" class="w-full h-full object-cover rounded-full" alt="${name}"> แทน -->
+                            <span class="text-xs font-bold text-white opacity-80">${member.img_text}</span>
+                        </div>
+                        <p class="text-xl font-bold ${textClasses} mt-2">${name}</p>
+                        ${roleText ? `<p class="text-sm text-gray-700 font-medium">${roleText}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // Event Listener for Language Change
+        document.addEventListener('DOMContentLoaded', () => {
+            const selector = document.getElementById('language-selector');
+            
+            // Load content based on default (th) or stored language
+            const initialLang = localStorage.getItem('projectLang') || 'th';
+            selector.value = initialLang;
+            loadContent(initialLang);
+
+            selector.addEventListener('change', (event) => {
+                const newLang = event.target.value;
+                localStorage.setItem('projectLang', newLang);
+                loadContent(newLang);
+                // Scroll to top for better UX on mobile after language change
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
+
+<head>
+    <!-- ... (Metadata อื่นๆ) ... -->
+    <title>ผิวกรูดอินดี้ สปีชี่สบู่ | Multilingual Project</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- นี่คือตำแหน่งที่ควรใส่โค้ด CSS ของคุณ -->
+    <style>
+        /* 1. โหลดฟอนต์ Kanit จาก Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&display=swap');
+
+        /* 2. กำหนดให้เว็บไซต์ใช้ฟอนต์ Kanit เป็นหลัก */
+        .app-font {
+            font-family: 'Kanit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+
+        /* 3. สไตล์สำหรับกล่อง Placeholder รูปภาพของสมาชิกในทีม */
+        .img-placeholder {
+            background-color: #e5e7eb; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4b5563; 
+            font-size: 0.875rem; 
+            border: 1px dashed #9ca3af; 
+        }
+    </style>
+    <!-- ... -->
+</head>
